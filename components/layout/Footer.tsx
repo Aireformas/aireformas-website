@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { CookieSettingsLink } from "@/components/consent/CookieSettingsLink";
 import { Logo } from "@/components/layout/Logo";
-import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { chrome } from "@/content/chrome";
 import { footerNav } from "@/content/navigation";
 import { site, siteCopy } from "@/content/site";
@@ -24,15 +23,6 @@ export async function Footer() {
             <p className="mt-4 text-label-uppercase text-white/75">
               {site.brandLine.toUpperCase()}
             </p>
-            <a
-              href={site.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/80 transition-colors hover:bg-white/10 hover:text-white"
-              aria-label={ui.instagram}
-            >
-              <InstagramIcon />
-            </a>
           </div>
 
           <div className="md:col-span-4">

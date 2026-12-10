@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { ContactCTA } from "@/components/contact/ContactCTA";
-import { faqPageJsonLd, JsonLd } from "@/components/seo/JsonLd";
+import {
+  faqPageJsonLd,
+  JsonLd,
+  servicePageJsonLd,
+} from "@/components/seo/JsonLd";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { ImageGallery } from "@/components/shared/ImageGallery";
 import { PhilosophyBandSection } from "@/components/shared/PhilosophyBandSection";
@@ -22,15 +26,26 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ReformasPage() {
-  const copy = reformasCopy[await getLocale()];
-  const ui = chrome[await getLocale()];
+  const locale = await getLocale();
+  const copy = reformasCopy[locale];
+  const ui = chrome[locale];
 
   return (
     <>
       <JsonLd
-        data={faqPageJsonLd(
-          copy.faq.map((f) => ({ question: f.question, answer: f.answer })),
-        )}
+        data={[
+          servicePageJsonLd({
+            name:
+              locale === "es"
+                ? "Reformas integrales y parciales"
+                : "Full and partial renovations",
+            description: copy.meta.description,
+            path: "/reformas",
+          }),
+          faqPageJsonLd(
+            copy.faq.map((f) => ({ question: f.question, answer: f.answer })),
+          ),
+        ]}
       />
       <SplitHero
         label={copy.hero.label}

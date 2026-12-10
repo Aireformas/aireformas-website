@@ -9,7 +9,7 @@ import type {
 export const mobiliarioCopy = defineCopy({
   es: {
     meta: {
-      title: "Mobiliario y carpintería a medida",
+      title: "Mobiliario a medida en Madrid | Carpintería integrada",
       description:
         "Cocinas, vestidores, armarios, muebles TV y carpintería integrada en la arquitectura. Diseño, fabricación e instalación en Madrid.",
     },

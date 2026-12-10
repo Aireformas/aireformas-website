@@ -4,9 +4,9 @@ import type { FaqItem, GalleryItem, ProcessStep } from "@/lib/types";
 export const reformasCopy = defineCopy({
   es: {
     meta: {
-      title: "Reformas integrales y parciales",
+      title: "Reformas en Madrid | Integrales y parciales",
       description:
-        "Reformas de viviendas, oficinas y locales en Madrid, con interiorismo y mobiliario. Un solo equipo hasta la entrega. Sin sorpresas.",
+        "Reformas integrales y parciales de viviendas, oficinas y locales en Madrid, con interiorismo y mobiliario a medida. Un solo equipo hasta la entrega.",
     },
     hero: {
       label: "Obra",

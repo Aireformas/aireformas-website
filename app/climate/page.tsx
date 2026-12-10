@@ -2,7 +2,11 @@ import type { Metadata } from "next";
 import { ClimateHero } from "@/components/climate/ClimateHero";
 import { ClimateServices } from "@/components/climate/ClimateServices";
 import { ContactCTA } from "@/components/contact/ContactCTA";
-import { faqPageJsonLd, JsonLd } from "@/components/seo/JsonLd";
+import {
+  faqPageJsonLd,
+  JsonLd,
+  servicePageJsonLd,
+} from "@/components/seo/JsonLd";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { ProcessGridSection } from "@/components/shared/ProcessGridSection";
 import {
@@ -20,8 +24,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function ClimatePage() {
-  const copy = climateCopy[await getLocale()];
-  const ui = chrome[await getLocale()];
+  const locale = await getLocale();
+  const copy = climateCopy[locale];
+  const ui = chrome[locale];
   const climateHero = copy.hero;
   const climateFaq = copy.faq;
   const climateProcess = copy.process.steps;
@@ -32,9 +37,19 @@ export default async function ClimatePage() {
   return (
     <>
       <JsonLd
-        data={faqPageJsonLd(
-          climateFaq.map((f) => ({ question: f.question, answer: f.answer })),
-        )}
+        data={[
+          servicePageJsonLd({
+            name:
+              locale === "es"
+                ? "Climatización y aerotermia"
+                : "Climate and heat pumps",
+            description: copy.meta.description,
+            path: "/climate",
+          }),
+          faqPageJsonLd(
+            climateFaq.map((f) => ({ question: f.question, answer: f.answer })),
+          ),
+        ]}
       />
       <ClimateHero
         label={climateHero.label}

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactCTA } from "@/components/contact/ContactCTA";
+import { JsonLd, servicePageJsonLd } from "@/components/seo/JsonLd";
 import { ImageGallery } from "@/components/shared/ImageGallery";
 import { PhilosophyBandSection } from "@/components/shared/PhilosophyBandSection";
 import { ProcessGridSection } from "@/components/shared/ProcessGridSection";
@@ -20,11 +21,22 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function InteriorismoPage() {
-  const copy = interiorismoCopy[await getLocale()];
-  const ui = chrome[await getLocale()];
+  const locale = await getLocale();
+  const copy = interiorismoCopy[locale];
+  const ui = chrome[locale];
 
   return (
     <>
+      <JsonLd
+        data={servicePageJsonLd({
+          name:
+            locale === "es"
+              ? "Interiorismo residencial"
+              : "Residential interior design",
+          description: copy.meta.description,
+          path: "/interiorismo",
+        })}
+      />
       <SplitHero
         label={copy.hero.label}
         title={copy.hero.title}

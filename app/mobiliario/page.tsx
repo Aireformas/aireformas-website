@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import { ContactCTA } from "@/components/contact/ContactCTA";
-import { faqPageJsonLd, JsonLd } from "@/components/seo/JsonLd";
+import {
+  faqPageJsonLd,
+  JsonLd,
+  servicePageJsonLd,
+} from "@/components/seo/JsonLd";
 import { FaqAccordion } from "@/components/shared/FaqAccordion";
 import { DistributionShowcase } from "@/components/shared/DistributionShowcase";
 import { EditorialFeatureGrid } from "@/components/shared/EditorialFeatureGrid";
@@ -24,8 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function MobiliarioPage() {
-  const copy = mobiliarioCopy[await getLocale()];
-  const ui = chrome[await getLocale()];
+  const locale = await getLocale();
+  const copy = mobiliarioCopy[locale];
+  const ui = chrome[locale];
   const mobiliarioAdvantages = copy.approach.items;
   const mobiliarioEditorial = copy.editorial;
   const mobiliarioFaq = copy.faq;
@@ -37,9 +42,22 @@ export default async function MobiliarioPage() {
   return (
     <>
       <JsonLd
-        data={faqPageJsonLd(
-          mobiliarioFaq.map((f) => ({ question: f.question, answer: f.answer })),
-        )}
+        data={[
+          servicePageJsonLd({
+            name:
+              locale === "es"
+                ? "Mobiliario y carpintería a medida"
+                : "Bespoke furniture and joinery",
+            description: copy.meta.description,
+            path: "/mobiliario",
+          }),
+          faqPageJsonLd(
+            mobiliarioFaq.map((f) => ({
+              question: f.question,
+              answer: f.answer,
+            })),
+          ),
+        ]}
       />
       <SplitHero
         label={mobiliarioHero.label}

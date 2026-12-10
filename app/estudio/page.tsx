@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactCTA } from "@/components/contact/ContactCTA";
+import { JsonLd, servicePageJsonLd } from "@/components/seo/JsonLd";
 import { EditorialFeatureGrid } from "@/components/shared/EditorialFeatureGrid";
 import { PhilosophyBandSection } from "@/components/shared/PhilosophyBandSection";
 import { ProcessGridSection } from "@/components/shared/ProcessGridSection";
@@ -24,6 +25,16 @@ export default async function EstudioPage() {
 
   return (
     <>
+      <JsonLd
+        data={servicePageJsonLd({
+          name:
+            locale === "es"
+              ? "Estudio (diseño y ejecución)"
+              : "Studio (design and delivery)",
+          description: copy.meta.description,
+          path: "/estudio",
+        })}
+      />
       <SplitHero
         label={copy.hero.label}
         title={copy.hero.title}

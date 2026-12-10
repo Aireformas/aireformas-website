@@ -1,7 +1,10 @@
 import { defineCopy } from "@/lib/i18n";
+import { normalizePublicSiteUrl } from "@/lib/site-url";
 
 export const site = {
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://aireformas.com",
+  url: normalizePublicSiteUrl(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.aireformas.com",
+  ),
   name: "Aireformas",
   brandLine: "Interior Design · Renovation · Furniture · Climate",
   tagline:
@@ -59,6 +62,24 @@ export const site = {
   emailHref: "mailto:info@aireformas.com",
   whatsapp: "https://wa.me/34675784752",
   instagram: "https://www.instagram.com/aireformas/",
+  instagramAccounts: [
+    {
+      id: "interiorismo",
+      href: "https://www.instagram.com/aireformas_interiorismo",
+    },
+    {
+      id: "armarios",
+      href: "https://www.instagram.com/aireformas_armarios",
+    },
+    {
+      id: "cocinasMobiliario",
+      href: "https://www.instagram.com/aireformas_cocinas_mobiliario",
+    },
+    {
+      id: "climate",
+      href: "https://www.instagram.com/aireformas_climate",
+    },
+  ] as const,
   address: "Madrid y alrededores",
   addressLocality: "Madrid",
   addressCountry: "ES",

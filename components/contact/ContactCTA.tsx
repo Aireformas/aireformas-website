@@ -1,4 +1,5 @@
 import { ContactForm } from "@/components/contact/ContactForm";
+import { InstagramIcon } from "@/components/ui/InstagramIcon";
 import { WhatsAppIcon } from "@/components/ui/WhatsAppIcon";
 import { chrome } from "@/content/chrome";
 import { site } from "@/content/site";
@@ -59,41 +60,70 @@ export async function ContactCTA({
           >
             {description}
           </p>
-          <div className="flex flex-wrap gap-x-4 gap-y-2 text-body-sm">
-            <a
-              href={site.phoneHref}
-              className={
-                onColor
-                  ? "text-white underline-offset-2 hover:underline"
-                  : "hover:text-slate-deep"
-              }
-            >
-              {site.phone}
-            </a>
-            <a
-              href={site.emailHref}
-              className={
-                onColor
-                  ? "text-white underline-offset-2 hover:underline"
-                  : "hover:text-slate-deep"
-              }
-            >
-              {site.email}
-            </a>
-            <a
-              href={site.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={
-                onColor
-                  ? "inline-flex min-h-11 items-center gap-1.5 text-white underline-offset-2 hover:underline"
-                  : "inline-flex min-h-11 items-center gap-1.5 hover:text-slate-deep"
-              }
-            >
-              <WhatsAppIcon branded className="h-4 w-4" />
-              {ui.whatsapp}
-            </a>
-          </div>
+          <ul className="flex flex-col gap-1 text-body-sm">
+            <li>
+              <a
+                href={site.phoneHref}
+                className={
+                  onColor
+                    ? "inline-flex min-h-10 items-center text-white underline-offset-2 hover:underline"
+                    : "inline-flex min-h-10 items-center hover:text-slate-deep"
+                }
+              >
+                {site.phone}
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.emailHref}
+                className={
+                  onColor
+                    ? "inline-flex min-h-10 items-center text-white underline-offset-2 hover:underline"
+                    : "inline-flex min-h-10 items-center hover:text-slate-deep"
+                }
+              >
+                {site.email}
+              </a>
+            </li>
+            <li>
+              <a
+                href={site.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={
+                  onColor
+                    ? "inline-flex min-h-10 items-center gap-1.5 text-white underline-offset-2 hover:underline"
+                    : "inline-flex min-h-10 items-center gap-1.5 hover:text-slate-deep"
+                }
+              >
+                <WhatsAppIcon branded className="h-4 w-4" />
+                {ui.whatsapp}
+              </a>
+            </li>
+          </ul>
+          <ul className="mt-5 flex flex-col gap-1 text-body-sm">
+            {site.instagramAccounts.map((account) => {
+              const accountLabel = ui.instagramAccounts[account.id];
+              return (
+                <li key={account.id}>
+                  <a
+                    href={account.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={
+                      onColor
+                        ? "inline-flex min-h-10 items-center gap-2 text-white underline-offset-2 hover:underline"
+                        : "inline-flex min-h-10 items-center gap-2 hover:text-slate-deep"
+                    }
+                    aria-label={`${ui.instagram}: ${accountLabel}`}
+                  >
+                    <InstagramIcon className="h-4 w-4" />
+                    <span>{accountLabel}</span>
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
         </div>
 
         <div

@@ -4,7 +4,7 @@ import type { ProcessStep, Testimonial, TrustStat } from "@/lib/types";
 export const estudioCopy = defineCopy({
   es: {
     meta: {
-      title: "Estudio de interiorismo",
+      title: "Estudio de interiorismo en Madrid",
       description:
         "Diseñamos espacios. Creamos experiencias. Diseño, técnica y ejecución en equilibrio para viviendas, oficinas y locales en Madrid.",
     },

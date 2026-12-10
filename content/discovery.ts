@@ -111,10 +111,7 @@ export const serviceCatalog = defineCopy({
 });
 
 export function buildLlmsTxt(): string {
-  const baseUrl = site.url.replace(
-    /^https:\/\/aireformas\.com/i,
-    "https://www.aireformas.com",
-  );
+  const baseUrl = site.url;
 
   const lines: string[] = [
     `# ${site.name}`,
